@@ -10,7 +10,6 @@ add_executable(encrypt_tool
 		src/main.cpp
 		src/encrypt.cpp
 		src/decrypt.cpp
-        src/secure_memory.h
 		src/consts.h
 		src/getpasswd.h
 		src/cli.cpp
@@ -21,7 +20,6 @@ add_executable(encrypt_tool
 )
 target_compile_options(encrypt_tool PRIVATE -Wall -Wextra -Wpedantic -Werror)
 target_include_directories(encrypt_tool PRIVATE ${PROJECT_SOURCE_DIR})
-target_link_libraries(encrypt_tool PRIVATE OpenSSL::Crypto OpenSSL::SSL)
 target_link_libraries(encrypt_tool PRIVATE sodium)
 
 find_package(PkgConfig QUIET)

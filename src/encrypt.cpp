@@ -3,8 +3,6 @@
 #include <array>
 #include <filesystem>
 #include <stdexcept>
-#include <openssl/evp.h>
-#include <openssl/kdf.h>
 #include <fstream>
 #include <iostream>
 #include <cstring>
@@ -13,10 +11,8 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <unistd.h>
-#include <openssl/rand.h>
 #include <sodium.h>
 #include "consts.h"
-#include "secure_memory.h"
 
 encrypt::encrypt(const Args &args): args_(args){}
 
@@ -27,6 +23,10 @@ encrypt::~encrypt(){
 
 }
 
+
+void encrypt::generate_iv(){
+    randombytes_buf(iv, AES_IV_SIZE);
+}
 
 
 // encrypts the file or folder
@@ -50,11 +50,6 @@ void encrypt::run(){
 
     }else{
         generate_key();
-    }
-
-    // generating base iv
-    if(RAND_bytes(base_iv, AES_IV_SIZE) != 1){
-        throw std::runtime_error("Failed to generate random AES iv!");
     }
 
 

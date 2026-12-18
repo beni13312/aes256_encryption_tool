@@ -21,9 +21,9 @@ private:
     const Args &args_;
 
     void load_key(); // loads the key from keyfile
-    void generate_key(); // generates key for encryption
-    void generate_unique_iv(); // generates IV for each cycle
-    void generate_kdf(); // generates KDF from the key
+    void generate_key();
+    void generate_iv();
+    void generate_kdf();
     void create_keyfile() const; // creates the keyfile from key
     void encrypt_buffer( // handles the encryption
         EVP_CIPHER_CTX* ctx,
@@ -42,8 +42,7 @@ private:
     unsigned char salt[SALT_SIZE];
     unsigned char base_iv[AES_IV_SIZE];
     unsigned char iv[AES_IV_SIZE];
-    uint64_t n_iv = 0;
-    std::string filename;
+    std::string plaintext_filename;
 
 
 

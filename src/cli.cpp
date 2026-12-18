@@ -5,9 +5,9 @@
 #include "cli.h"
 
 #include <filesystem>
+#include <sodium/utils.h>
 
 #include "getpasswd.h"
-#include "secure_memory.h"
 #include "consts.h"
 
 void cli::help(){
@@ -95,14 +95,14 @@ Args cli::get_args(int argc, char *argv[]){
 
             if (strcmp(args.password, confirm_password) != 0){
                 std::cerr << "Password mismatch!\n";
-                secure_memory::secure_free<char>(confirm_password, PASSWORD_BUF_SIZE);
+                sodium_free(confirm_password);
                 exit(1);
             }
 
             const int passlength = static_cast<int>(strlen(args.password));
             if(passlength < MIN_PASSWORD_LENGTH || passlength > MAX_PASSWORD_LENGTH){
                 std::cerr << "Password must be at least 8 and maximum 56 characters long\n";
-                secure_memory::secure_free<char>(args.password, passlength);
+                sodium_free(confirm_password);
                 exit(1);
             }
         }

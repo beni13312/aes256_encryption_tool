@@ -1,6 +1,5 @@
 #pragma once
 #include <iostream>
-#include "secure_memory.h"
 #include "consts.h"
 
 // collects the password from the user via terminal input
@@ -20,7 +19,7 @@ namespace  getpasswd {
         tcsetattr(STDIN_FILENO, TCSANOW, &newt);
 
         constexpr int max_input_length = PASSWORD_BUF_SIZE;
-        char* buffer = secure_memory::secure_malloc<char>(max_input_length);
+        auto buffer = static_cast<char*>(sodium_malloc(max_input_length));
         std::cin.getline(buffer, max_input_length);
 
         tcsetattr(STDIN_FILENO, TCSANOW, &oldt); // restore settings

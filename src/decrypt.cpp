@@ -1,6 +1,5 @@
 #include "decrypt.h"
 #include <filesystem>
-#include <openssl/evp.h>
 #include <sodium.h>
 #include <fstream>
 #include <fcntl.h>
@@ -15,7 +14,7 @@
 decrypt::decrypt(const Args &args): args_(args){}
 
 decrypt::~decrypt(){
-    if (key) secure_memory::secure_free<unsigned char>(key, AES_KEY_SIZE);
+    if (key) sodium_free(key);
 }
 
 void decrypt::run(){
